@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Product Analyst Agent"
+abstract: "Product Analyst Agent: AI product analytics agent. It defines metrics a query can count, keeps the event map true to code and privacy and writes measurement plans. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/product-analyst-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI product analytics agent"
+  - "metric definitions"
+  - "event tracking plan"
+  - "measurement plan"
+  - "privacy-safe analytics"
+  - "event map"
+  - "Claude Code skill for analytics"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"

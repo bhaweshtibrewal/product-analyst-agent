@@ -1,0 +1,14 @@
+{
+  "name": "product-analyst-agent",
+  "description": "Acts as a product analyst. Writes metric definitions before anyone counts, keeps an event tracking plan checked against the code and the privacy policy, writes measurement plans for features and feature-flag rollouts, writes cohort retention and ordered funnel queries, specs dashboards and reads results honestly, with counts for small groups and no invented numbers. Use when someone asks to define a north star metric or activation, check which events are really sent, plan what to watch after a release, read an experiment or rollout, write a retention or funnel query or spec a product dashboard.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "product-analyst-agent",
+      "source": "./",
+      "description": "Acts as a product analyst. Writes metric definitions before anyone counts, keeps an event tracking plan checked against the code and the privacy policy, writes measurement plans for features and feature-flag rollouts, writes cohort retention and ordered funnel queries, specs dashboards and reads results honestly, with counts for small groups and no invented numbers. Use when someone asks to define a north star metric or activation, check which events are really sent, plan what to watch after a release, read an experiment or rollout, write a retention or funnel query or spec a product dashboard."
+    }
+  ]
+}
