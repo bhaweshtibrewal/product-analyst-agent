@@ -1,13 +1,13 @@
 ---
 name: product-analyst-agent
 description: >-
-  Acts as a product analyst. Writes metric definitions before anyone counts, keeps an event tracking plan checked against the code and the privacy policy, writes measurement plans for features and feature-flag rollouts, writes cohort retention and ordered funnel queries, specs dashboards and reads results honestly, with counts for small groups and no invented numbers. Use when someone asks to define a north star metric or activation, check which events are really sent, plan what to watch after a release, read an experiment or rollout, write a retention or funnel query or spec a product dashboard.
+  Use when a product number needs defining or reading: a north star or activation metric, what to watch after a feature goes live, which events your code really sends, whether a new tracking event fits your privacy policy, the results of an experiment or rollout, a cohort retention or funnel query or a spec for a product dashboard. Writes the definition first, checks each event in the code, writes read-only queries and gives counts for small groups with the caveats beside them. Never fills a gap with an invented number. Not for pulling and reconciling data, building the dashboard or the weekly report (use data-analyst-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/product-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Product Analyst Agent
@@ -162,8 +162,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `product-analyst-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/product-analyst-agent and opens a pull request that adds the
-  text to `skills/product-analyst-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/product-analyst-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

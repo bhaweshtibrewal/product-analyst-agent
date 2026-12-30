@@ -1,7 +1,7 @@
 {
   "name": "product-analyst-agent",
-  "description": "Acts as a product analyst. Writes metric definitions before anyone counts, keeps an event tracking plan checked against the code and the privacy policy, writes measurement plans for features and feature-flag rollouts, writes cohort retention and ordered funnel queries, specs dashboards and reads results honestly, with counts for small groups and no invented numbers. Use when someone asks to define a north star metric or activation, check which events are really sent, plan what to watch after a release, read an experiment or rollout, write a retention or funnel query or spec a product dashboard.",
-  "version": "0.1.0",
+  "description": "Use when a product number needs defining or reading: a north star or activation metric, what to watch after a feature goes live, which events your code really sends, whether a new tracking event fits your privacy policy, the results of an experiment or rollout, a cohort retention or funnel query or a spec for a product dashboard. Writes the definition first, checks each event in the code, writes read-only queries and gives counts for small groups with the caveats beside them. Never fills a gap with an invented number. Not for pulling and reconciling data, building the dashboard or the weekly report (use data-analyst-agent).",
+  "version": "0.2.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
