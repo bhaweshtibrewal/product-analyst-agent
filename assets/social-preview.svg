@@ -139,27 +139,27 @@
 <line x1="931.5" y1="377.1" x2="866.4" y2="216.0" stroke="#B39CFF" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="866.4" y1="216.0" x2="872.5" y2="144.5" stroke="#B39CFF" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="866.4" y1="216.0" x2="790.1" y2="253.3" stroke="#B39CFF" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="790.1" cy="253.3" r="20" fill="url(#halo)"/>
+<circle cx="790.1" cy="253.3" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="790.1" cy="253.3" r="4.2" fill="#B39CFF"/>
-<circle cx="790.1" cy="253.3" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="1011.9" cy="557.5" r="20" fill="url(#halo)"/>
+<circle cx="790.1" cy="253.3" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="1011.9" cy="557.5" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="1011.9" cy="557.5" r="4.2" fill="#B39CFF"/>
-<circle cx="1011.9" cy="557.5" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="872.5" cy="144.5" r="20" fill="url(#halo)"/>
+<circle cx="1011.9" cy="557.5" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="872.5" cy="144.5" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="872.5" cy="144.5" r="4.2" fill="#B39CFF"/>
-<circle cx="872.5" cy="144.5" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="1213.8" cy="117.5" r="20" fill="url(#halo)"/>
+<circle cx="872.5" cy="144.5" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="1213.8" cy="117.5" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="1213.8" cy="117.5" r="4.2" fill="#B39CFF"/>
-<circle cx="1213.8" cy="117.5" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="899.9" cy="538.4" r="20" fill="url(#halo)"/>
+<circle cx="1213.8" cy="117.5" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="899.9" cy="538.4" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="899.9" cy="538.4" r="4.2" fill="#B39CFF"/>
-<circle cx="899.9" cy="538.4" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="931.5" cy="377.1" r="20" fill="url(#halo)"/>
+<circle cx="899.9" cy="538.4" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="931.5" cy="377.1" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="931.5" cy="377.1" r="4.2" fill="#B39CFF"/>
-<circle cx="931.5" cy="377.1" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
-<circle cx="866.4" cy="216.0" r="20" fill="url(#halo)"/>
+<circle cx="931.5" cy="377.1" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
+<circle cx="866.4" cy="216.0" r="20" fill="#B39CFF" fill-opacity=".14"/>
 <circle cx="866.4" cy="216.0" r="4.2" fill="#B39CFF"/>
-<circle cx="866.4" cy="216.0" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".45"/>
+<circle cx="866.4" cy="216.0" r="9" fill="none" stroke="#B39CFF" stroke-opacity=".5"/>
 <circle cx="515.6" cy="271.8" r="1.1" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="677.7" cy="206.1" r="0.6" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="587.7" cy="25.2" r="0.8" fill="#7C776E" fill-opacity=".5"/>
@@ -222,9 +222,9 @@
 <circle cx="712.1" cy="419.7" r="0.5" fill="#7C776E" fill-opacity=".5"/>
 <rect width="1280" height="640" fill="url(#fade)"/>
 </g>
-<rect x="72" y="68" width="287" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="72" y="68" width="413" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="89" cy="83" r="4.5" fill="#B39CFF"/>
-<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  PRODUCT</text>
+<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  PRODUCT</text>
 <text x="69" y="280" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="61" font-weight="700" letter-spacing="-1.8" fill="#F6F3EC">Product Analyst Agent</text>
 <text x="72" y="333" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">Metrics a query can count and an event map true to</text>
 <text x="72" y="371" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">code</text>
