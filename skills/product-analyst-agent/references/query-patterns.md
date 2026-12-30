@@ -2,35 +2,29 @@
 
 Read-only SQL in Postgres style. Adapt table and column names. Always pass the excluded-accounts list.
 
-## Weekly cohort retention
+## Weekly retention
 
-"Active" is a named event, never a page view. Here it is `task_completed`.
+The query is `scripts/retention.sql`. A test runs it on a real Postgres and compares it with `scripts/cohorts.py`. "Active" is a
+named event, never a page view. Three mistakes it avoids. Check any retention query you did not write for them:
 
-```sql
--- share of each sign-up week's accounts active in week N after sign-up
-with cohort as (
-  select id as account_id, date_trunc('week', created_at) as cohort_week
-  from accounts
-  where id <> all(:excluded)
-),
-activity as (
-  select distinct e.account_id,
-         floor(extract(epoch from (e.occurred_at - date_trunc('week', a.created_at))) / 604800)::int as week_n
-  from events e
-  join accounts a on a.id = e.account_id
-  where e.name = 'task_completed'
-)
-select c.cohort_week,
-       count(distinct c.account_id) as cohort_size,
-       act.week_n,
-       count(distinct act.account_id) as active_accounts
-from cohort c
-left join activity act on act.account_id = c.account_id and act.week_n between 0 and 8
-group by c.cohort_week, act.week_n
-order by c.cohort_week, act.week_n;
-```
+| Mistake | What you see | How to spot it |
+|---|---|---|
+| The size of the group is counted after joining the activity by week | Every week reads 100 percent | Group size changes from week to week |
+| Accounts that signed up last week count as lost in week 4 | Retention falls the faster you grow | No condition on `created_at` plus N weeks |
+| Weeks in which nobody came back are missing | The curve looks flat and healthy | No row with 0 |
 
-Read it as a triangle. Recent cohorts have fewer weeks. Groups under 30 accounts: report counts only.
+## From other tools
+
+Export two files and give the column names if they are not found (`--user-col`, `--signup-col`, `--event-col`, `--time-col`).
+
+| Tool | Users file | Events file |
+|---|---|---|
+| Your own database | `select id, created_at from accounts` | `select account_id, name, occurred_at from events` |
+| An analytics tool | persons or users with their first-seen date | an events export with id, event name and time |
+| A payment tool, no events yet | customers with the created date | payments with the customer id. Add a column `event` with the word `paid` |
+
+Column names in exports change. They were not checked against each vendor, so look at the first line of your file. Anonymous ids
+from before sign-up are different accounts to the script. It reports them as ids that are not in the users file.
 
 ## Ordered funnel
 

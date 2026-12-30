@@ -5,7 +5,7 @@
 Product Analyst Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/product-analyst-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -26,6 +26,7 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [dashboard-spec.md](https://github.com/bhaweshtibrewal/product-analyst-agent/blob/main/skills/product-analyst-agent/references/dashboard-spec.md): reference the skill loads on demand
 - [query-patterns.md](https://github.com/bhaweshtibrewal/product-analyst-agent/blob/main/skills/product-analyst-agent/references/query-patterns.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/product-analyst-agent/blob/main/skills/product-analyst-agent/references/worked-example.md): reference the skill loads on demand
+- [cohorts.py](https://github.com/bhaweshtibrewal/product-analyst-agent/blob/main/skills/product-analyst-agent/scripts/cohorts.py): standard-library script the skill runs
 
 ## Install
 

@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/product-analyst-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/product-analyst-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -20,6 +20,21 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 </div>
 
 **Product Analyst Agent** is a free, open-source AI agent skill. It defines metrics a query can count, keeps the event map true to code and privacy and writes measurement plans. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+
+**Two exports in, your first honest numbers out.** Most home-made retention counts are wrong in the same way: people who signed up
+last week are counted as lost in week 5. A small script counts only the accounts that are old enough:
+
+```text
+$ python3 scripts/cohorts.py --users users.csv --events events.csv --active task_completed
+ACTIVATION  "task_completed" at least 1 time(s) in the first 14 days
+  22 of 37 (59%) accounts. 3 signed up too late to judge.
+RETENTION  "task_completed" in week N after an account's own sign-up
+     5       4          16   count only
+  Careful: week 5 divided by all 40 accounts says 10%. Only 16 are old enough, so it is 4 of 16.
+```
+
+Shortened, from the invented sample in `skills/product-analyst-agent/scripts/sample/`. It prints counts, never an id. It does not
+see events nobody recorded or one person with two accounts.
 
 ## What it does
 
@@ -62,14 +77,14 @@ Each recommendation names the result that would turn it around.
 
 The Product Analyst agent defines the numbers a product decides by and reads them honestly.
 
-1. **Metric definitions.** Formula, source, period, exclusions, blind spots and owner, before anyone counts.
-2. **Read-only queries.** Saved with their outputs.
-3. **Event map.** What is recorded, where and under which privacy promise, checked in code.
-4. **Measurement plans.** What to watch, for how long and the decision rule, before each release.
-5. **Honest reads.** Counts for small groups, comparisons not causes, caveats always.
-6. **Safe new data points.** Check what already exists and what the privacy policy allows.
-7. **Query patterns.** Weekly cohort retention and an ordered funnel, ready to adapt.
-8. **Dashboard specs.** One question and one named metric per tile, built by Data Analyst Agent.
+1. **First numbers from two files.** Activation, weekly retention and a funnel from CSV exports, with the findings in the data.
+2. **The same retention in SQL.** For Postgres, tested against the script.
+3. **A check of your own query.** Three mistakes that make retention look better or worse than it is.
+4. **Metric definitions.** Formula, source, period, who is left out and blind spots, before anyone counts.
+5. **Event map.** What is recorded, where and under which privacy promise, checked in code.
+6. **Measurement plans.** What to watch, for how long and the decision rule, before each release.
+7. **Honest reads.** Counts for small groups, comparisons not causes, caveats always.
+8. **Dashboard specs.** One question and one number per tile.
 
 It defines and reads. Data Analyst Agent (`data-analyst-agent`) pulls, reconciles and builds.
 
@@ -104,28 +119,30 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/product-analyst-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your schema, analytics setup and privacy policy, then asks which event marks the core action. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by
+every crew member) and `.crew/product-analyst-agent.md` if they exist, asks at most 3 short questions with defaults and
+offers to save the answers. They are which event marks the core action, where the list of test accounts is and which
+time zone reports use. Skip any question, or say "reconfigure" later. No secrets are stored, only environment variable
+names.
 
 ## How it works
 
 1. The skill is one folder: `skills/product-analyst-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent or estimate numbers. Gaps are `[DATA_NEEDED]`. Test data is never shown as real use.
-- A definition comes before a count. It is proposed, then approved by the product owner.
-- Check event claims in the code. An event that is defined but never called is not data.
-- Stay inside what the privacy policy says is collected. Collecting more is a product and legal decision for the named owner, not an analytics task.
+- Write the definition before the count: what counts, from which table, in which period, who is left out.
+- Never invent or estimate a number. A gap is `[DATA_NEEDED]`. Test data is never shown as real use.
+- An event that is defined in the code but never called is not data. Look for the call.
+- Under 30 accounts in a group: counts, no percentages. This is a rule of thumb.
+- Only accounts old enough count. Someone who joined on Monday has not left by week 4.
+- Before and after is a comparison, not a cause.
+- Reports hold counts only. Never names, addresses or what a user wrote.
 
 </details>
 
@@ -278,7 +295,9 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/product-analyst-agent/SKILL.md          the workflow (Agent Skills format)
 skills/product-analyst-agent/references/       playbooks, templates and checklists the workflow loads
+skills/product-analyst-agent/scripts/   the script the skill runs, with sample data beside it
 AGENTS.md                         the same workflow for other agents
+tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -295,6 +314,7 @@ CITATION.cff                      how to cite this repo
 ```bash
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
+python3 tests/run_all.py   # the tests: standard library only, no network
 gitleaks detect --source .
 pip install skills-ref && agentskills validate skills/product-analyst-agent   # the skills-ref package installs agentskills
 ```

@@ -2,6 +2,15 @@
 
 All notable changes to Product Analyst are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- Fixed: the weekly retention query always read 100 percent, because the size of each group was counted after the join. If you used
+  the query from an earlier version, count again with `scripts/retention.sql`.
+- New: `scripts/cohorts.py` gives activation, weekly retention and a funnel from two CSV files. It counts only accounts that are old
+  enough, shows counts for small groups and names what is wrong in the data.
+- New: a test runs the SQL on a real Postgres and compares it with the script.
+- Changed: a founder with two exports is the default. `SKILL.md` is shorter and gives a first result before it asks anything.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.
