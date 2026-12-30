@@ -23,10 +23,10 @@ record it server side with ids only.
 ```text
 Question: are new teams activating, and did the board flag change it?
 Query: reads/activation_by_week.sql   Output: reads/activation_by_week.out.txt, run on 4 March at 10:12 UTC
-Period: 2026-02-02 to 2026-03-01, UTC   Excluded: 4 internal teams, 2 test teams
+Period: teams created 2026-01-19 to 2026-02-15, UTC, so each had its 14 days   Excluded: 4 internal teams, 2 test teams
 Result: 212 new teams, 71 activated (33 percent). Flag on: 19 of 48 teams. Flag off: 52 of 164 teams.
-Caveats: flag group is 48 teams, so counts are shown. board_viewed is not recorded. Pricing page changed on 2026-02-16.
-Recommendation: (b) go from 10 to 50 percent. Guardrails held and tasks done per team did not drop. Confidence low to
+Caveats: flag group is 48 teams, so counts are shown. board_viewed is not recorded. Pricing page changed on 2026-02-02.
+Recommendation: (b) go from 25 to 50 percent. Guardrails held and tasks done per team did not drop. Confidence low to
 medium. Would change if the 50 percent step shows a lower core action.
 ```
 
