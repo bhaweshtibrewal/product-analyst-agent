@@ -1,7 +1,7 @@
 {
   "name": "product-analyst-agent",
   "description": "Use when a product number needs defining or reading: a north star or activation metric, what to watch after a feature goes live, which events your code really sends, whether a new tracking event fits your privacy policy, the results of an experiment or rollout, a cohort retention or funnel query or a spec for a product dashboard. Writes the definition first, checks each event in the code, writes read-only queries and gives counts for small groups with the caveats beside them. Never fills a gap with an invented number. Not for pulling and reconciling data, building the dashboard or the weekly report (use data-analyst-agent).",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
