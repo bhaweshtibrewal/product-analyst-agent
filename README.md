@@ -19,7 +19,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Product Analyst Agent** is a free, open-source AI agent skill. It defines metrics a query can count, keeps the event map true to code and privacy and writes measurement plans. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Product Analyst Agent** is a free, open-source AI agent skill. It counts activation, weekly retention and a funnel from two CSV exports and says when a group is too small to judge. It also defines metrics a query can count, keeps the event map true to code and privacy and writes measurement plans. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 **Two exports in, your first honest numbers out.** Most home-made retention counts are wrong in the same way: people who signed up
 last week are counted as lost in week 5. A small script counts only the accounts that are old enough:
@@ -216,7 +216,7 @@ mkdir -p ~/.agents/skills && cp -R product-analyst-agent/skills/product-analyst-
 
 ### What is Product Analyst Agent?
 
-Product Analyst Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It defines metrics a query can count, keeps the event map true to code and privacy and writes measurement plans.
+Product Analyst Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It counts activation, weekly retention and a funnel from two CSV exports and says when a group is too small to judge. It also defines metrics a query can count, keeps the event map true to code and privacy and writes measurement plans.
 
 ### Is Product Analyst Agent a Claude skill?
 
