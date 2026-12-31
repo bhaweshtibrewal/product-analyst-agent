@@ -2,6 +2,12 @@
 
 All notable changes to Product Analyst are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Product Analyst: see who stays, who leaves and where". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - Fixed: the weekly retention query always read 100 percent, because the size of each group was counted after the join. If you used
