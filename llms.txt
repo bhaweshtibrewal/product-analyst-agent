@@ -1,6 +1,6 @@
 # Product Analyst Agent
 
-> Product Analyst Agent: AI product analytics agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes metric definitions before anyone counts, keeps an event tracking plan checked against the code and the privacy policy, writes measurement plans for features and feature-flag rollouts. Free under Apache-2.0.
+> Product Analyst Agent: AI product analytics agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See who comes back and where new users stop, from two CSV exports. Has a script that turns a users file and an events file into activation, weekly retention and a funnel without the usual counting mistakes. Gives counts for small groups with the caveats beside them. Free under Apache-2.0.
 
 Product Analyst Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/product-analyst-agent. Apache-2.0. See NOTICE.
