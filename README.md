@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Product Analyst Agent: Metrics a query can count and an event map true to code. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Product Analyst Agent: See who comes back and where new users stop, from two CSV exports. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Product Analyst Agent: AI product analytics agent
 
-<h3>Agree what a number means before anyone counts it, then read it honestly.</h3>
+<h3>See who comes back and where new users stop, from two CSV exports.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a question about a new board view, then a read with counts, caveats and a recommendation." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of cohorts.py on invented accounts: activation and weekly retention, with counts where a group is too small for a percentage." width="100%"></picture></p>
 
 </div>
 
@@ -38,9 +38,17 @@ see events nobody recorded or one person with two accounts.
 
 ## What it does
 
+<h3>Where new users stop</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Where new users stop: a captured run" width="470">
+
+The funnel shows how many are lost at each step. It says where, never why.
+
+<br clear="all">
+
 <h3>It checks the event is really sent</h3>
 
-<img align="right" src="assets/row-1.svg" alt="It checks the event is really sent: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="It checks the event is really sent: quoted from the worked example" width="470">
 
 An event can be named in the code and never fire. It looks for the call before it trusts the number.
 
@@ -48,25 +56,9 @@ An event can be named in the code and never fire. It looks for the call before i
 
 <h3>The definition comes first</h3>
 
-<img align="right" src="assets/row-2.svg" alt="The definition comes first: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="The definition comes first: quoted from the worked example" width="470">
 
 You get two options for what a metric means and approve one before a query is written.
-
-<br clear="all">
-
-<h3>A test run is not a result</h3>
-
-<img align="right" src="assets/row-3.svg" alt="A test run is not a result: quoted from the worked example" width="470">
-
-A query is tried on test data first and the output says so, so nobody quotes it by mistake.
-
-<br clear="all">
-
-<h3>It says what would change its mind</h3>
-
-<img align="right" src="assets/row-4.svg" alt="It says what would change its mind: quoted from the worked example" width="470">
-
-Each recommendation names the result that would turn it around.
 
 <br clear="all">
 
@@ -87,6 +79,21 @@ The Product Analyst agent defines the numbers a product decides by and reads the
 8. **Dashboard specs.** One question and one number per tile.
 
 It defines and reads. Data Analyst Agent (`data-analyst-agent`) pulls, reconciles and builds.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/product-analyst-agent
+cd product-analyst-agent/skills/product-analyst-agent
+python3 scripts/cohorts.py --users scripts/sample/users.csv --events scripts/sample/events.csv --active task_completed --exclude scripts/sample/test-accounts.txt | head -18
+python3 scripts/cohorts.py --users scripts/sample/users.csv --events scripts/sample/events.csv --active task_completed --exclude scripts/sample/test-accounts.txt --steps project_created,teammate_invited,task_completed | grep lost
+```
 
 </details>
 
