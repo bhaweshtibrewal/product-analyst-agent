@@ -1,5 +1,5 @@
 {
-  "description": "Product Analyst Agent: AI product analytics agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes metric definitions before anyone counts, keeps an event tracking plan checked against the code and the privacy policy. Apache-2.0.",
+  "description": "Product Analyst Agent: AI product analytics agent, a free, open-source AI agent skill for any AI assistant or agent. It writes metric definitions before anyone counts, keeps an event tracking plan checked against the code and the privacy policy. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/product-analyst-agent/",
   "topics": [
     "product-analytics",
@@ -12,16 +12,13 @@
     "kpi",
     "data-governance",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }
