@@ -165,3 +165,57 @@ def test_the_sql_gives_the_same_numbers_on_a_real_postgres():
         steps = []
     want = {w: (o, act) for w, act, o in co.retention(co.load(A), "task_completed", 8)}
     assert got == want, (got, want)
+
+
+def test_a_quote_that_is_never_closed_stops_the_run():
+    ev = 'account_id,event,timestamp,note\na,done,2026-01-02,"broken\nb,done,2026-01-02,x\nc,done,2026-01-21,x\n'
+    code, out = run(USERS, ev)
+    assert code == 2 and "quote" in out and "line 2" in out, out
+    code, out = run(USERS + '"d,2026-01-02\n', EVENTS)
+    assert code == 2 and "quote" in out, out
+    with tempfile.TemporaryDirectory() as t:
+        x = pathlib.Path(t, "x.csv")
+        x.write_text('a\n"b\nc\n')
+        assert run(USERS, EVENTS, "--exclude", str(x))[0] == 2
+    code, out = run(USERS, ev.replace('"broken', '"not\nbroken"').rstrip("\n"))
+    assert "3 accounts, 3 events" in out, out
+
+
+def test_a_step_named_twice_needs_two_events():
+    ev = "account_id,event,timestamp\na,done,2026-01-02\nb,done,2026-01-04\nb,done,2026-01-02\nb,seen,2026-02-20\n"
+    assert co.funnel(data(events=ev), ["done", "done"], 14) == [3, 2, 1]
+    assert co.funnel(data(events=ev.replace("-04", "-02")), ["done", "done", "done"], 14) == [3, 2, 1, 0]
+
+
+def test_a_step_after_one_without_data_is_not_a_zero():
+    code, out = run(USERS, EVENTS, "--steps", "nope,done")
+    assert code == 1 and "done               ?   not counted" in out and "lost 0" not in out, out
+
+
+def test_an_event_from_the_future_does_not_end_the_data():
+    far = EVENTS + "c,done,2999-01-01\n"
+    code, out = run(USERS, far)
+    assert code == 1 and "29 Jan 2026" in out and "1 event(s) dated after today" in out, out
+    assert co.retention(data(events=far), "done", 8) == co.retention(data(), "done", 8)
+
+
+def test_dates_as_databases_write_them_on_every_python():
+    want = co.when("2026-03-02 10:00:00.120000+00:00")
+    for t in ("2026-03-02 10:00:00.12+00", "2026-03-02T10:00:00.120000000Z", "2026-03-02T15:30:00.12+0530", "2026-03-02 10:00:00.1200 UTC"):
+        assert co.when(t) == want, (t, co.when(t))
+    for t in ("1789101" + "412123", "17673" + "12000", "0001-01-01T00:00:00+05:00", "2026-03-02T10:00:00" + ".12+9999"):
+        assert co.when(t) is None, (t, co.when(t))
+
+
+def test_exclude_list_with_semicolons_or_tabs():
+    with tempfile.TemporaryDirectory() as t:
+        x = pathlib.Path(t, "x.csv")
+        for body in ("name;account_id\nBo;a\n", "# ours, all of them\naccount_id\tname\na\tBo, Ann\n"):
+            x.write_text(body)
+            code, out = run(USERS, EVENTS, "--exclude", str(x))
+            assert code == 0 and "Counted: 2 accounts" in out, (body, out)
+
+
+def test_one_very_long_field_is_read():
+    code, out = run(USERS, EVENTS.replace("a,done,2026-01-02", "a,done,2026-01-02," + "x" * 200_000))
+    assert code == 0 and "3 accounts, 5 events" in out, out

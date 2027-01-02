@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -42,6 +43,26 @@ def norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", s.strip().lower()).strip("_")
 
 
+END = "end-of-the-file"  # read as a row of its own, unless a quote before it was never closed
+
+
+def table(text: str, delim: str, name: str) -> list[tuple[int, list[str]]]:
+    """(line, row) for every row that holds something."""
+    csv.field_size_limit(2 ** 31 - 1)
+    reader = csv.reader([*io.StringIO(text, newline=""), END], delimiter=delim)
+    rows, line = [], 1
+    try:
+        for row in reader:
+            rows.append((line, reader.line_num, row))
+            line = reader.line_num + 1
+    except csv.Error as e:
+        raise Stop(f"{name}, line {reader.line_num}: {e}.") from None
+    start, _, row = rows.pop()
+    if row != [END]:
+        raise Stop(f"{name}: a quote is opened in the row at line {start} and never closed, so the rows after it cannot be read.")
+    return [(n, [c.strip() for c in r]) for _, n, r in rows if any(c.strip() for c in r)]
+
+
 def read_rows(path: str) -> tuple[list[str], list[tuple[int, dict]]]:
     p = Path(path)
     if not p.is_file():
@@ -56,16 +77,9 @@ def read_rows(path: str) -> tuple[list[str], list[tuple[int, dict]]]:
         raise Stop(f"{p.name} is empty.")
     first = text.lstrip("\r\n").splitlines()[0]
     delim = max(",;\t", key=first.count)
-    reader = csv.reader(text.splitlines(keepends=True), delimiter=delim)
-    head: list[str] = []
-    rows = []
-    for row in reader:
-        if not any(c.strip() for c in row):
-            continue
-        if not head:
-            head = [norm(c) for c in row]
-            continue
-        rows.append((reader.line_num, dict(zip(head, (c.strip() for c in row)))))
+    found = table(text, delim, p.name)
+    head = [norm(c) for c in found[0][1]] if found else []
+    rows = [(n, dict(zip(head, row))) for n, row in found[1:]]
     if not rows:
         raise Stop(f"{p.name} has a header and no rows.")
     return head, rows
@@ -86,12 +100,15 @@ def column(head: list[str], kind: str, asked: str | None, name: str) -> str:
 def when(text: str) -> datetime | None:
     """ISO dates only. 03/04/2026 means two different days in two countries, so it is refused, not guessed."""
     t = re.sub(r"\s*(UTC|Z|GMT)$", "+00:00", text.strip())
-    t = re.sub(r"([+-]\d\d)$", r"\1:00", t) if re.search(r":\d\d(\.\d+)?[+-]\d\d$", t) else t
+    t = re.sub(r"([+-]\d\d)(\d\d)?$", lambda m: f"{m[1]}:{m[2] or '00'}", t) if re.search(r":\d\d(\.\d+)?[+-]\d\d(\d\d)?$", t) else t
+    t = re.sub(r"\.(\d+)", lambda m: "." + m[1][:6].ljust(6, "0"), t, count=1)  # Python before 3.11 reads 3 or 6 digits only
+    if t.isdigit() and len(t) != 8:
+        return None  # seconds since 1970, which Python can take for a date in the year 1789
     try:
         d = datetime.fromisoformat(t)
-    except ValueError:
+        return (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
+    except (ValueError, OverflowError):
         return None
-    return (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
 
 
 def read_exclude(path: str) -> set[str]:
@@ -101,8 +118,8 @@ def read_exclude(path: str) -> set[str]:
         raise Stop(f"Exclude list not found: {path}")
     raw = p.read_bytes()
     text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", "replace")
-    rows = [[c.strip() for c in r] for r in csv.reader(text.splitlines()) if any(c.strip() for c in r)]
-    rows = [r for r in rows if not r[0].startswith("#")]
+    first = next((x for x in text.splitlines() if x.strip() and not x.lstrip().startswith("#")), "")
+    rows = [r for _, r in table(text, max(",;\t", key=first.count), p.name) if not r[0].startswith("#")]
     col = 0
     if rows:
         head = [norm(c) for c in rows[0]]
@@ -159,11 +176,15 @@ def load(a) -> dict:
     uc, ec = column(head, "user", a.user_col, "events file"), column(head, "event", a.event_col, "events file")
     tc = column(head, "time", a.time_col, "events file")
     events: dict[str, list[tuple[datetime, str]]] = {}
-    bad, strangers, early, last, names = [], 0, 0, None, set()
+    bad, strangers, early, late, last, names = [], 0, 0, 0, None, set()
+    tomorrow = datetime.now(timezone.utc) + timedelta(days=1)
     for n, r in rows:
         uid, name, d = (r.get(uc) or "").casefold(), (r.get(ec) or ""), when(r.get(tc) or "")
         if d is None or not uid or not name:
             bad.append(n)
+            continue
+        if d > tomorrow:
+            late += 1
             continue
         last = d if last is None else max(last, d)
         if uid in skip:
@@ -178,6 +199,8 @@ def load(a) -> dict:
         events.setdefault(uid, []).append((d, name))
     if bad:
         found.append(f"events file: {len(bad)} row(s) left out, no id, no event name or no readable time. Lines {lines(bad)}")
+    if late:
+        found.append(f"events file: {late} event(s) dated after today were left out. A device with a wrong clock?")
     if strangers:
         found.append(f"events file: {strangers} event(s) from ids that are not in the users file. Are the ids the same kind in both files?")
     if early:
@@ -220,12 +243,13 @@ def funnel(d: dict, steps: list[str], days: int) -> list[int]:
     counts = [len(old)] + [0] * len(steps)
     for u in old:
         t0 = d["users"][u]
-        t = t0
+        t, used, mine = t0, set(), d["events"].get(u, [])
         for i, s in enumerate(steps, 1):
-            nxt = [x for x, n in d["events"].get(u, []) if n == s and x >= t and x < t0 + timedelta(days=days)]
+            nxt = [(x, k) for k, (x, n) in enumerate(mine) if n == s and k not in used and x >= t and x < t0 + timedelta(days=days)]
             if not nxt:
                 break
-            t = min(nxt)
+            t, k = min(nxt)
+            used.add(k)
             counts[i] += 1
     return counts
 
@@ -256,6 +280,9 @@ def report(a, d: dict) -> str:
         c = funnel(d, a.steps, a.days)
         out += ["", f"FUNNEL  in this order, within {a.days} days of sign-up", f"  signed up          {c[0]}"]
         for i, s in enumerate(a.steps, 1):
+            if any(x not in d["names"] for x in a.steps[:i - 1]) and s in d["names"]:
+                out.append(f"  {s:<18} ?   not counted, a step before it has no data")
+                continue
             out.append(f"  {s:<18} {c[i]}" + ("   [DATA_NEEDED]" if s not in d["names"] else f"   lost {c[i - 1] - c[i]}"))
         drops = [(c[i - 1] - c[i], a.steps[i - 1]) for i in range(1, len(c)) if a.steps[i - 1] in d["names"]]
         if drops and max(drops)[0]:

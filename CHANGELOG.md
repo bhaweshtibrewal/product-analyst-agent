@@ -2,6 +2,17 @@
 
 All notable changes to Product Analyst are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- A file with a quote that is never closed now stops the run and names the line. Before, every row after the quote was skipped without a word.
+- A funnel step named twice, such as a second order, now needs two events. Before, one event counted for both steps.
+- A funnel step after one that has no data now says "not counted". Before, it showed 0 accounts.
+- Events dated after today are left out and listed as a finding. Before, one device with a wrong clock made every account look old enough, so retention came out too low.
+- Dates with a short or long fraction of a second and zones like +0530 are read on every Python. Before, Python 3.9 and 3.10 left those rows out.
+- Numbers that count seconds or milliseconds since 1970 are refused on every Python. Before, some were read as a date in the year 1789.
+- The exclude list may use semicolons or tabs between columns. Before, such a list left nobody out.
+- A very long field or a date in the year 1 no longer ends the run with an error.
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

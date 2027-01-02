@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/product-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.2"
+  version: "0.5.3"
 ---
 
 # Product Analyst Agent

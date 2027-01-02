@@ -1,7 +1,7 @@
 {
   "name": "product-analyst-agent",
   "description": "Use when a product number needs defining or reading: a north star or activation metric, a cohort retention or funnel query, first numbers from two CSV exports, what to watch after a feature goes live, which events your code really sends, whether a new tracking event fits your privacy policy, the results of an experiment or rollout or a spec for a product dashboard. Has a script that turns a users file and an events file into activation, weekly retention and a funnel without the usual counting mistakes. Gives counts for small groups with the caveats beside them. Never fills a gap with an invented number. Not for pulling and reconciling data, building the dashboard or the weekly report (use data-analyst-agent).",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
